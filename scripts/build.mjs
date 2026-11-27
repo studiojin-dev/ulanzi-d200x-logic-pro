@@ -22,8 +22,11 @@ const DECK = arg('--deck-dir') || path.join(os.homedir(), 'Library/Application S
 
 const MANIFEST = JSON.parse(fs.readFileSync(path.join(PLUGIN_DIR, 'manifest.json'), 'utf8'));
 const PLUGIN = { Name: MANIFEST.Name, UUID: MANIFEST.UUID, Version: MANIFEST.Version };
-const DEVICE = { Model: 'D200X', UUID: arg('--device') || findDevice() };
-const LOGIC_APP = arg('--logic') || findLogic();
+// --export <file.ulanziDeckProfile>: a shareable profile (Workshop preset) with relative icon
+// paths and no device/user-specific data, like Ulanzi's own shared profiles.
+const EXPORT = arg('--export');
+const DEVICE = { Model: 'D200X', UUID: arg('--device') || (EXPORT ? '0000000000000000' : findDevice()) };
+const LOGIC_APP = arg('--logic') || (EXPORT ? '/Applications/Logic Pro.app' : findLogic());
 
 // The profile is bound to one device; take the first D200X Ulanzi Studio has seen.
 function findDevice() {
@@ -87,7 +90,7 @@ function buildPage(pageIdx, spec, outDir, finalDir) {
   const image = (name, dataUrl) => {
     const rel = `Images/${name}.png`;
     svgToPng(decode(dataUrl), path.join(pageOut, rel));
-    return { Icon: path.join(pageFinal, rel), IconRel: rel, Text: '' };
+    return { Icon: EXPORT ? rel : path.join(pageFinal, rel), IconRel: rel, Text: '' };
   };
 
   for (const [pos, k] of Object.entries(spec.keys)) {
@@ -110,7 +113,7 @@ function buildPage(pageIdx, spec, outDir, finalDir) {
   const sysPage = (dir, name, png) => ({
     Action: `com.ulanzi.ulanzideck.page.${dir}`, ActionID: actionId(pageIdx), ActionParam: {}, LinkedTitle: true, Name: name,
     Plugin: { Name: '페이지', UUID: 'com.ulanzi.deck.page', Version: '1.0' },
-    ViewParam: [{ Icon: path.join(DECK, 'System/Plugins/com.ulanzi.deck.page/Images', png), IconRel: '' }],
+    ViewParam: [{ Icon: EXPORT ? '' : path.join(DECK, 'System/Plugins/com.ulanzi.deck.page/Images', png), IconRel: '' }],
   });
   keypad['0_3'] = sysPage('prev', t('prevPage'), 'btn_previousPage.png');
   keypad['1_3'] = sysPage('next', t('nextPage'), 'btn_nextPage.png');
@@ -184,4 +187,16 @@ function buildProfile() {
 }
 
 writePluginResources();
-console.log('profile →', buildProfile());
+const built = buildProfile();
+if (EXPORT) {
+  // .ulanziDeckProfile = "#Version: 2\n" header + zip of the .ulanziProfile folder.
+  const tmpZip = path.join(ROOT, 'dist/profile/_export.zip');
+  execFileSync('zip', ['-r', '-X', '-q', tmpZip, path.basename(built), '-x', '*.DS_Store'], { cwd: path.dirname(built) });
+  const target = path.resolve(EXPORT);
+  fs.mkdirSync(path.dirname(target), { recursive: true });
+  fs.writeFileSync(target, Buffer.concat([Buffer.from('#Version: 2\n'), fs.readFileSync(tmpZip)]));
+  fs.rmSync(tmpZip);
+  console.log('exported →', target);
+} else {
+  console.log('profile →', built);
+}
