@@ -6,6 +6,8 @@ Control Logic Pro from an Ulanzi D200X with **live feedback**: keys light up whe
 
 It works by emulating a Mackie Control surface over a virtual MIDI port. Logic Pro detects it automatically — no control-surface setup needed.
 
+**[⬇ Download the latest release / 최신 버전 다운로드](https://github.com/studiojin-dev/ulanzi-d200x-logic-pro/releases/latest)**
+
 > Unofficial project. Not affiliated with Apple, Ulanzi or LOUD Audio (Mackie).
 
 ---
@@ -19,7 +21,7 @@ It works by emulating a Mackie Control surface over a virtual MIDI port. Logic P
 Tested on: macOS 27, Ulanzi Studio 3.4.16, Logic Pro 13.0 (Creator Studio), Apple Silicon. Other versions are untested — reports welcome.
 
 ### Install
-1. Download `LogicPro-D200X-vX.Y.Z.zip` from Releases and unzip it.
+1. Download `LogicPro-D200X-vX.Y.Z.zip` from the [latest release](https://github.com/studiojin-dev/ulanzi-d200x-logic-pro/releases/latest) and unzip it.
 2. Right-click **Install.command** → **Open** (first time only, because the file is downloaded).
 3. Ulanzi Studio restarts. Bring Logic Pro to the front — the D200X switches to **"Logic Pro for D200X"**.
 
@@ -62,7 +64,7 @@ The bottom-left keys are previous/next page; the wide window keeps Ulanzi's own 
 테스트 환경: macOS 27, Ulanzi Studio 3.4.16, Logic Pro 13.0 (Creator Studio), Apple Silicon. 그 밖의 버전은 확인되지 않았습니다.
 
 ### 설치
-1. Releases에서 `LogicPro-D200X-vX.Y.Z.zip`을 받아 압축을 풉니다.
+1. [최신 릴리스](https://github.com/studiojin-dev/ulanzi-d200x-logic-pro/releases/latest)에서 `LogicPro-D200X-vX.Y.Z.zip`을 받아 압축을 풉니다.
 2. **Install.command**를 우클릭 → **열기** (다운로드한 파일이라 처음 한 번만 필요).
 3. Ulanzi Studio가 다시 시작됩니다. Logic Pro를 앞으로 가져오면 D200X가 **"D200X용 Logic Pro"** 프로필로 바뀝니다.
 
