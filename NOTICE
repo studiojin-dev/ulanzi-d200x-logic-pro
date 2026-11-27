@@ -1,0 +1,21 @@
+Logic Pro control for Ulanzi D200X
+Copyright (c) 2026 studiojin — MIT License (see LICENSE)
+
+This project bundles third-party code:
+
+1. UlanziDeck Plugin SDK common libraries — Apache License, Version 2.0
+   - plugin-common-node (https://github.com/UlanziTechnology/plugin-common-node, commit 9e478b2)
+     → plugin/com.studiojin.logicpro.ulanziPlugin/plugin/plugin-common-node/
+   - plugin-common-html (https://github.com/UlanziTechnology/plugin-common-html, commit 0aeb6a2)
+     → plugin/com.studiojin.logicpro.ulanziPlugin/libs/
+   Included unmodified (the upstream test.js and .gitignore are omitted).
+   Each folder carries the upstream LICENSE file.
+
+2. npm dependencies installed into node_modules (each ships its own license file):
+   - easymidi (MIT) and @julusian/midi (MIT) — virtual MIDI ports
+   - ws (MIT) — WebSocket client
+
+Trademarks: Logic Pro is a trademark of Apple Inc. Ulanzi is a trademark of its
+owner. "Mackie Control" is a trademark of LOUD Audio, LLC. This project is an
+independent, unofficial project and is not affiliated with or endorsed by any of
+them. It implements the Mackie Control protocol only for interoperability.

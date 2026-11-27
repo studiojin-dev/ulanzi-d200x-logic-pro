@@ -1,0 +1,12 @@
+import { Mcu, NOTE } from '../plugin/com.studiojin.logicpro.ulanziPlugin/plugin/mcu.js';
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const mcu = new Mcu(() => {});
+mcu.open();
+for (let i = 0; i < 50 && !mcu.connected; i++) await wait(100);
+await wait(800);
+const leds = () => Array.from({ length: 8 }, (_, i) => mcu.led(NOTE.select + i)).join('');
+console.log('start', leds());
+const target = Number(process.argv[2] ?? 1);
+await mcu.press(NOTE.select + target, 100); await wait(700);
+console.log('after press', target, leds());
+mcu.close(); process.exit(0);

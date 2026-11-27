@@ -1,0 +1,12 @@
+{
+  "Name": "Logic Pro",
+  "Description": "Mackie Control 에뮬레이션으로 Logic Pro를 제어하고 재생·녹음·트랙 상태를 표시합니다.",
+  "Actions": [
+    { "Name": "트랜스포트 / 버튼", "Tooltip": "재생, 정지, 녹음, 사이클, 메트로놈 등 (상태 표시)." },
+    { "Name": "선택 트랙", "Tooltip": "선택 트랙 뮤트/솔로/녹음 대기, 이전/다음 트랙 선택." },
+    { "Name": "위치 · 트랙 정보", "Tooltip": "재생 위치와 선택 트랙 이름." },
+    { "Name": "신스 키", "Tooltip": "신스 노브 뱅크 선택, 악기 파라미터 페이지 이동." },
+    { "Name": "노브", "Tooltip": "이동, 볼륨, 팬, 줌 또는 신스 파라미터." }
+  ],
+  "Localization": {}
+}

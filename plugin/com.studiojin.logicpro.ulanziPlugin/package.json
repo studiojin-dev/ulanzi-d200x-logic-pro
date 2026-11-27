@@ -1,0 +1,16 @@
+{
+  "name": "ulanzi-logicpro-mcu",
+  "version": "1.0.0",
+  "description": "Logic Pro control for Ulanzi D200X via Mackie Control emulation",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "main": "plugin/app.js",
+  "scripts": {
+    "start": "node plugin/app.js"
+  },
+  "dependencies": {
+    "easymidi": "^3.2.0",
+    "ws": "^8.18.3"
+  }
+}

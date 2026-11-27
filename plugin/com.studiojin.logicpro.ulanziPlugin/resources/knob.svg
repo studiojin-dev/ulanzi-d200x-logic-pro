@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200"><rect width="200" height="200" fill="#16161a"/>
+    <text x="100" y="62" font-family="-apple-system, 'SF Pro Display', 'Apple SD Gothic Neo', Helvetica, sans-serif" font-size="38" font-weight="700" fill="#4aa3ff" text-anchor="middle">Knob</text>
+    <text x="100" y="112" font-family="'SF Mono', Menlo, monospace" font-size="40" font-weight="700" fill="#f4f4f6" text-anchor="middle">◀ ▶</text>
+    
+    </svg>

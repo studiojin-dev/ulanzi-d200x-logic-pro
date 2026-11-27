@@ -1,0 +1,69 @@
+{
+  "UUID": "com.studiojin.logicpro.mcu",
+  "Name": "Logic Pro",
+  "Description": "Control Logic Pro from the D200X via Mackie Control emulation: transport with live state, selected-track mute/solo/arm, volume/pan knobs and beginner-friendly synth knobs.",
+  "Author": "studiojin",
+  "Version": "1.0.0",
+  "Icon": "resources/plugin.svg",
+  "Category": "Logic Pro",
+  "CategoryIcon": "resources/plugin.svg",
+  "CodePath": "plugin/app.js",
+  "Type": "JavaScript",
+  "PrivateAPI": true,
+  "SupportedInMultiActions": false,
+  "Actions": [
+    {
+      "Name": "Transport / Button",
+      "Tooltip": "Play, stop, record, cycle, metronome, undo and more, with live state from Logic.",
+      "Icon": "resources/button.svg",
+      "PropertyInspectorPath": "property-inspector/inspector.html",
+      "UUID": "com.studiojin.logicpro.mcu.button",
+      "States": [{ "Image": "resources/button.svg" }],
+      "SupportedInMultiActions": false,
+      "Controllers": ["Keypad"]
+    },
+    {
+      "Name": "Selected Track",
+      "Tooltip": "Mute / solo / record-arm the selected track, or select the previous / next track.",
+      "Icon": "resources/track.svg",
+      "PropertyInspectorPath": "property-inspector/inspector.html",
+      "UUID": "com.studiojin.logicpro.mcu.track",
+      "States": [{ "Image": "resources/track.svg" }],
+      "SupportedInMultiActions": false,
+      "Controllers": ["Keypad"]
+    },
+    {
+      "Name": "Position & Track Info",
+      "Tooltip": "Shows the playhead position and the selected track name.",
+      "Icon": "resources/info.svg",
+      "PropertyInspectorPath": "property-inspector/inspector.html",
+      "UUID": "com.studiojin.logicpro.mcu.info",
+      "States": [{ "Image": "resources/info.svg" }],
+      "SupportedInMultiActions": false,
+      "Controllers": ["Keypad"]
+    },
+    {
+      "Name": "Synth Key",
+      "Tooltip": "Pick a synth knob bank, page through instrument parameters, or reconnect to the selected track's instrument.",
+      "Icon": "resources/synthkey.svg",
+      "PropertyInspectorPath": "property-inspector/inspector.html",
+      "UUID": "com.studiojin.logicpro.mcu.synthkey",
+      "States": [{ "Image": "resources/synthkey.svg" }],
+      "SupportedInMultiActions": false,
+      "Controllers": ["Keypad"]
+    },
+    {
+      "Name": "Knob",
+      "Tooltip": "Jog / volume / pan of the selected track, or a synth parameter slot.",
+      "Icon": "resources/knob.svg",
+      "PropertyInspectorPath": "property-inspector/inspector.html",
+      "UUID": "com.studiojin.logicpro.mcu.knob",
+      "States": [{ "Image": "resources/knob.svg" }],
+      "SupportedInMultiActions": false,
+      "Controllers": ["Encoder"],
+      "Encoder": { "layout": "$UA1" }
+    }
+  ],
+  "OS": [{ "Platform": "mac", "MinimumVersion": "10.15" }],
+  "Software": { "MinVersion": "3.0.11" }
+}
