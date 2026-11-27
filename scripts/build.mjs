@@ -62,7 +62,7 @@ function writePluginResources() {
     'synthkey.svg': R.key({ letter: '♪', label: 'Synth', active: true, color: R.COLOR.synth }),
     'knob.svg': R.knob({ title: 'Knob', value: '◀ ▶', color: R.COLOR.mix }),
   };
-  for (const [f, u] of Object.entries(icons)) fs.writeFileSync(path.join(dir, f), decode(u));
+  for (const [f, u] of Object.entries(icons)) svgToPng(decode(u), path.join(dir, f.replace(/\.svg$/, '.png')));
 }
 
 // ---------- profile ----------

@@ -1,6 +1,7 @@
 // Builds Ulanzi Workshop upload assets into dist/store/:
 //   com.studiojin.logicpro.ulanziPlugin.zip  (plugin folder at the zip root, like marketplace plugins)
-//   cover.png        2:1  (1200x600)
+//   cover-plugin.png 1:1  (1000x1000)  Workshop plugin cover
+//   cover-preset.png 2:1  (1200x600)   Workshop preset (profile) cover
 //   banner-1.png     3:2  (1500x1000)  page 1 · Record & Mix
 //   banner-2.png     3:2  (1500x1000)  page 3 · Synth
 // Needs rsvg-convert (brew install librsvg). Run scripts/package.sh first for node_modules.
@@ -73,14 +74,21 @@ const knobs3 = [
 
 const bg = (w, h) => `<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d1b2e"/><stop offset="1" stop-color="#0d0d12"/></linearGradient></defs><rect width="${w}" height="${h}" fill="url(#g)"/>`;
 
-// Cover 2:1
+// Cover 1:1 (plugin covers in the Workshop must be square)
+toPng(`<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000">${bg(1000, 1000)}
+  ${text('Logic Pro', 500, 120, 96, '#f4f4f6', 800, 'middle')}
+  ${text('for Ulanzi D200X', 500, 182, 42, '#c084fc', 600, 'middle')}
+  ${text('Live transport state · synth knobs with real names', 500, 236, 26, '#b9b9c4', 500, 'middle')}
+  ${device(page1, knobs1, 97, 290, 150, 14)}</svg>`, 'cover-plugin.png', 1000, 1000);
+
+// Cover 2:1 for the profile (preset) listing
 toPng(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600">${bg(1200, 600)}
   ${text('Logic Pro', 70, 230, 92)}
-  ${text('for Ulanzi D200X', 74, 296, 44, '#c084fc', 600)}
-  ${text('Live transport state · track info', 76, 384, 28, '#b9b9c4', 500)}
-  ${text('Synth knobs with real parameter names', 76, 428, 28, '#b9b9c4', 500)}
+  ${text('D200X Profile', 74, 296, 44, '#c084fc', 600)}
+  ${text('Record · Mix  /  Edit · Windows  /  Synth', 76, 384, 26, '#b9b9c4', 500)}
+  ${text('3 pages · needs the Logic Pro plugin', 76, 428, 26, '#b9b9c4', 500)}
   ${text('Mackie Control compatible · auto-detected', 76, 500, 22, '#7d7d8a', 500)}
-  ${device(page1, knobs1, 640, 96, 96, 10)}</svg>`, 'cover.png', 1200, 600);
+  ${device(page1, knobs1, 640, 96, 96, 10)}</svg>`, 'cover-preset.png', 1200, 600);
 
 // Banners 3:2
 const banner = (title, sub, keys, knobs, file) => toPng(`<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1000">${bg(1500, 1000)}
@@ -93,5 +101,6 @@ banner('Synth', 'Turn real synth parameters — names, values and plain-language
 // Plugin zip with the plugin folder at its root (marketplace format)
 const release = fs.readdirSync(path.join(ROOT, 'dist')).filter((n) => /^LogicPro-D200X-v[\d.]+$/.test(n)).sort().pop();
 if (!release) throw new Error('Run scripts/package.sh first');
-execFileSync('ditto', ['-c', '-k', '--keepParent', PLUGIN, path.join(OUT, `${PLUGIN}.zip`)], { cwd: path.join(ROOT, 'dist', release, 'plugin') });
+// Plain Info-ZIP archive (no macOS extras, no symlinks) — the Workshop validator rejects others.
+execFileSync('zip', ['-r', '-X', '-q', path.join(OUT, `${PLUGIN}.zip`), PLUGIN, '-x', '*.DS_Store'], { cwd: path.join(ROOT, 'dist', release, 'plugin') });
 console.log('store assets →', OUT, fs.readdirSync(OUT).join(', '));

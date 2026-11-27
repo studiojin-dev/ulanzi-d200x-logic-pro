@@ -13,6 +13,8 @@ rm -rf "$OUT" "$OUT.zip"
 mkdir -p "$OUT/plugin" "$OUT/scripts"
 (cd "$ROOT/plugin/$PLUGIN" && npm install --omit=dev --silent)
 rsync -a --exclude '.DS_Store' --exclude 'logicpro.log' --exclude 'ws-port.js' "$ROOT/plugin/$PLUGIN" "$OUT/plugin/"
+# npm's .bin holds symlinks to dev CLIs — not needed at runtime, and archive validators reject symlinks.
+rm -rf "$OUT/plugin/$PLUGIN/node_modules/.bin"
 # Keep only macOS prebuilds of the MIDI native module.
 find "$OUT/plugin/$PLUGIN/node_modules/@julusian/midi/prebuilds" -mindepth 1 -maxdepth 1 ! -name 'midi-darwin-*' -exec rm -rf {} +
 cp "$ROOT/scripts/build.mjs" "$ROOT/scripts/install.sh" "$OUT/scripts/"
