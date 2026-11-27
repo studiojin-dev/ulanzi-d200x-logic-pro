@@ -12,7 +12,7 @@ const R = await import('../plugin/com.studiojin.logicpro.ulanziPlugin/plugin/ren
 const { t } = await import('../plugin/com.studiojin.logicpro.ulanziPlugin/plugin/i18n.js');
 
 function systemLanguage() {
-  try { return execFileSync('defaults', ['read', '-g', 'AppleLanguages'], { encoding: 'utf8' }).match(/([a-z]{2})[-_A-Za-z]*/)[1]; }
+  try { return execFileSync('defaults', ['read', '-g', 'AppleLanguages'], { encoding: 'utf8' }).match(/[a-z]{2}(?:[-_][A-Za-z]+)*/)[0]; }
   catch (e) { return 'en'; }
 }
 

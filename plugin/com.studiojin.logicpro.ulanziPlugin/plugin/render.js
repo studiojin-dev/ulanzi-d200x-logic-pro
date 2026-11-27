@@ -82,9 +82,10 @@ export function info({ track, position, mode, connected }) {
 export function knob({ title, value, hint, meter = null, color = COLOR.mix, badge }) {
   const bar = meter === null ? '' : `<rect x="20" y="150" width="160" height="12" rx="6" fill="${COLOR.panel}"/>
     <rect x="20" y="150" width="${Math.max(6, 160 * Math.max(0, Math.min(1, meter)))}" height="12" rx="6" fill="${color}"/>`;
-  const b = badge ? `<rect x="138" y="10" width="52" height="30" rx="9" fill="${color}"/>${text(badge, 164, 33, 20, { color: '#111' })}` : '';
+  // Small bank badge in the top-right corner; the title sits below it so they never overlap.
+  const b = badge ? `<rect x="150" y="6" width="44" height="26" rx="8" fill="${color}"/>${text(badge, 172, 26, 18, { color: '#111' })}` : '';
   return url(doc(`<rect width="${S}" height="${S}" fill="${COLOR.bg}"/>${b}
-    ${text(title, 100, 62, fit(title, 7, 38), { color })}
+    ${text(title, 100, badge ? 72 : 62, fit(title, 7, badge ? 34 : 38), { color })}
     ${text(value, 100, 112, fit(value, 7, 40), { font: MONO })}
     ${hint ? text(hint, 100, 186, fit(hint, 8, 24), { color: COLOR.dim, weight: 500 }) : ''}
     ${bar}`));

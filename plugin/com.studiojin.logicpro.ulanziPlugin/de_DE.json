@@ -1,0 +1,27 @@
+{
+  "Name": "Logic Pro",
+  "Description": "Steuert Logic Pro per Mackie-Control-Emulation mit Live-Statusanzeige.",
+  "Actions": [
+    {
+      "Name": "Transport / Taste",
+      "Tooltip": "Start, Stopp, Aufnahme, Cycle, Metronom u. a. mit Live-Status."
+    },
+    {
+      "Name": "Ausgewählte Spur",
+      "Tooltip": "Mute / Solo / Aufnahmebereitschaft der Spur oder Spurwechsel."
+    },
+    {
+      "Name": "Position & Spurinfo",
+      "Tooltip": "Abspielposition und Name der gewählten Spur."
+    },
+    {
+      "Name": "Synth-Taste",
+      "Tooltip": "Synth-Reglerbänke und Parameterseiten des Instruments."
+    },
+    {
+      "Name": "Regler",
+      "Tooltip": "Jog, Lautstärke, Panorama, Zoom oder Synth-Parameter."
+    }
+  ],
+  "Localization": {}
+}

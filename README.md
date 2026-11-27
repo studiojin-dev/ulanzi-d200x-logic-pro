@@ -18,6 +18,8 @@ It works by emulating a Mackie Control surface over a virtual MIDI port. Logic P
 - macOS with **Ulanzi Studio 3.x** and an **Ulanzi D200X** (connected at least once)
 - **Logic Pro** with Mackie Control support (built in)
 
+Languages: English, 한국어, 简体中文, 繁體中文, 日本語, Deutsch, Español, Português (follows the macOS / Ulanzi Studio language).
+
 Tested on: macOS 27, Ulanzi Studio 3.4.16, Logic Pro 13.0 (Creator Studio), Apple Silicon. Other versions are untested — reports welcome.
 
 ### Install
@@ -61,6 +63,8 @@ The bottom-left keys are previous/next page; the wide window keeps Ulanzi's own 
 - macOS, **Ulanzi Studio 3.x**, **Ulanzi D200X** (한 번 이상 연결한 적이 있어야 함)
 - Mackie Control을 지원하는 **Logic Pro** (기본 내장)
 
+지원 언어: 영어, 한국어, 중국어 간체·번체, 일본어, 독일어, 스페인어, 포르투갈어 (macOS·Ulanzi Studio 언어를 따름).
+
 테스트 환경: macOS 27, Ulanzi Studio 3.4.16, Logic Pro 13.0 (Creator Studio), Apple Silicon. 그 밖의 버전은 확인되지 않았습니다.
 
 ### 설치
@@ -101,6 +105,7 @@ cd plugin/com.studiojin.logicpro.ulanziPlugin && npm install
 ```
 - `scripts/install.sh` — build the profile for this Mac and install (backs up the previous version to `backup/`)
 - `scripts/package.sh` — build the release zip into `dist/`
+- `scripts/store-assets.mjs` — Ulanzi Workshop upload files (plugin zip, cover, banners) into `dist/store/`
 - `plugin/…/plugin/mcu.js` — Mackie Control protocol; `app.js` — key/knob logic; `render.js` — icons
 - `tests/` and `spike/` — live checks against a running Logic Pro (they open the same virtual port; quit Ulanzi Studio first)
 

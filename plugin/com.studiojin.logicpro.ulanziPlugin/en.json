@@ -2,11 +2,26 @@
   "Name": "Logic Pro",
   "Description": "Control Logic Pro via Mackie Control emulation with live state feedback.",
   "Actions": [
-    { "Name": "Transport / Button", "Tooltip": "Play, stop, record, cycle, metronome and more, with live state." },
-    { "Name": "Selected Track", "Tooltip": "Mute / solo / record-arm the selected track, or move the selection." },
-    { "Name": "Position & Track Info", "Tooltip": "Playhead position and selected track name." },
-    { "Name": "Synth Key", "Tooltip": "Synth knob banks and instrument parameter pages." },
-    { "Name": "Knob", "Tooltip": "Jog, volume, pan, zoom or a synth parameter." }
+    {
+      "Name": "Transport / Button",
+      "Tooltip": "Play, stop, record, cycle, metronome and more, with live state."
+    },
+    {
+      "Name": "Selected Track",
+      "Tooltip": "Mute / solo / record-arm the selected track, or move the selection."
+    },
+    {
+      "Name": "Position & Track Info",
+      "Tooltip": "Playhead position and selected track name."
+    },
+    {
+      "Name": "Synth Key",
+      "Tooltip": "Synth knob banks and instrument parameter pages."
+    },
+    {
+      "Name": "Knob",
+      "Tooltip": "Jog, volume, pan, zoom or a synth parameter."
+    }
   ],
   "Localization": {}
 }

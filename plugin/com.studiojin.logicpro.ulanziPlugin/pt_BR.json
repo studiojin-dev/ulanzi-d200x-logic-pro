@@ -1,0 +1,27 @@
+{
+  "Name": "Logic Pro",
+  "Description": "Controla o Logic Pro emulando Mackie Control, com estado em tempo real.",
+  "Actions": [
+    {
+      "Name": "Transporte / Botão",
+      "Tooltip": "Reproduzir, parar, gravar, ciclo, metrônomo e mais, com estado ao vivo."
+    },
+    {
+      "Name": "Faixa selecionada",
+      "Tooltip": "Mudo / solo / armar gravação da faixa, ou trocar de faixa."
+    },
+    {
+      "Name": "Posição e faixa",
+      "Tooltip": "Posição de reprodução e nome da faixa."
+    },
+    {
+      "Name": "Tecla synth",
+      "Tooltip": "Bancos de botões do synth e páginas de parâmetros."
+    },
+    {
+      "Name": "Botão",
+      "Tooltip": "Jog, volume, pan, zoom ou um parâmetro do synth."
+    }
+  ],
+  "Localization": {}
+}
