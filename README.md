@@ -28,17 +28,7 @@ Tested on: macOS 27, Ulanzi Studio 3.4.16, Logic Pro 13.0 (Creator Studio), Appl
 
 #### Manual installation from GitHub
 
-1. Download `LogicPro-D200X-vX.Y.Z.zip` from the [latest release](https://github.com/studiojin-dev/ulanzi-d200x-logic-pro/releases/latest) and unzip it.
-2. Right-click **Install.command** → **Open** (first time only, because the file is downloaded).
-3. Ulanzi Studio restarts. Bring Logic Pro to the front — the D200X switches to **"Logic Pro for D200X"**.
-
-If macOS still refuses to open it, run in Terminal from the unzipped folder:
-```bash
-xattr -dr com.apple.quarantine . && ./Install.command
-```
-
-Uninstall: run **Uninstall.command**.
-Options (Terminal): `./scripts/install.sh --lang en|ko --logic "/Applications/Logic Pro.app" --device <UUID>`
+For the signed plugin ZIP and optional first-time profile setup, follow the [manual installation instructions in the latest GitHub release](https://github.com/studiojin-dev/ulanzi-d200x-logic-pro/releases/latest).
 
 ### Pages
 | Page | Keys | Knobs |
@@ -78,17 +68,7 @@ The bottom-left keys are previous/next page; the wide window keeps Ulanzi's own 
 
 #### GitHub에서 수동 설치
 
-1. [최신 릴리스](https://github.com/studiojin-dev/ulanzi-d200x-logic-pro/releases/latest)에서 `LogicPro-D200X-vX.Y.Z.zip`을 받아 압축을 풉니다.
-2. **Install.command**를 우클릭 → **열기** (다운로드한 파일이라 처음 한 번만 필요).
-3. Ulanzi Studio가 다시 시작됩니다. Logic Pro를 앞으로 가져오면 D200X가 **"D200X용 Logic Pro"** 프로필로 바뀝니다.
-
-그래도 열리지 않으면 압축을 푼 폴더에서 터미널로 실행하세요:
-```bash
-xattr -dr com.apple.quarantine . && ./Install.command
-```
-
-제거: **Uninstall.command** 실행.
-옵션(터미널): `./scripts/install.sh --lang ko|en --logic "/Applications/Logic Pro.app" --device <UUID>`
+서명된 플러그인 ZIP과 최초 설정용 프로필을 수동으로 설치하려면 [최신 GitHub 릴리스의 설치 안내](https://github.com/studiojin-dev/ulanzi-d200x-logic-pro/releases/latest)를 따르세요.
 
 ### 페이지
 | 페이지 | 키 | 노브 |
