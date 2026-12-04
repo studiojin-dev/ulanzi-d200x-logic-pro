@@ -6,7 +6,7 @@ Control Logic Pro from an Ulanzi D200X with **live feedback**: keys light up whe
 
 It works by emulating a Mackie Control surface over a virtual MIDI port. Logic Pro detects it automatically — no control-surface setup needed.
 
-**[⬇ Download the latest release / 최신 버전 다운로드](https://github.com/studiojin-dev/ulanzi-d200x-logic-pro/releases/latest)**
+**Install from Ulanzi Studio Workshop / Ulanzi Studio Workshop에서 설치** · [English](#install) · [한국어](#설치)
 
 > Unofficial project. Not affiliated with Apple, Ulanzi or LOUD Audio (Mackie).
 
@@ -23,6 +23,11 @@ Languages: English, 한국어, 简体中文, 繁體中文, 日本語, Deutsch, E
 Tested on: macOS 27, Ulanzi Studio 3.4.16, Logic Pro 13.0 (Creator Studio), Apple Silicon. Other versions are untested — reports welcome.
 
 ### Install
+
+**Recommended: Ulanzi Studio Workshop.** Open Workshop in the Ulanzi Studio app, search for **Logic Pro**, and install the **Logic Pro for D200X** plugin. If it doesn't appear, refresh the Workshop list.
+
+#### Manual installation from GitHub
+
 1. Download `LogicPro-D200X-vX.Y.Z.zip` from the [latest release](https://github.com/studiojin-dev/ulanzi-d200x-logic-pro/releases/latest) and unzip it.
 2. Right-click **Install.command** → **Open** (first time only, because the file is downloaded).
 3. Ulanzi Studio restarts. Bring Logic Pro to the front — the D200X switches to **"Logic Pro for D200X"**.
@@ -68,6 +73,11 @@ The bottom-left keys are previous/next page; the wide window keeps Ulanzi's own 
 테스트 환경: macOS 27, Ulanzi Studio 3.4.16, Logic Pro 13.0 (Creator Studio), Apple Silicon. 그 밖의 버전은 확인되지 않았습니다.
 
 ### 설치
+
+**권장: Ulanzi Studio Workshop.** Ulanzi Studio 앱에서 Workshop을 열고 **Logic Pro**를 검색한 뒤 **Logic Pro for D200X** 플러그인을 설치하세요. 목록에 표시되지 않으면 Workshop을 새로고침하세요.
+
+#### GitHub에서 수동 설치
+
 1. [최신 릴리스](https://github.com/studiojin-dev/ulanzi-d200x-logic-pro/releases/latest)에서 `LogicPro-D200X-vX.Y.Z.zip`을 받아 압축을 풉니다.
 2. **Install.command**를 우클릭 → **열기** (다운로드한 파일이라 처음 한 번만 필요).
 3. Ulanzi Studio가 다시 시작됩니다. Logic Pro를 앞으로 가져오면 D200X가 **"D200X용 Logic Pro"** 프로필로 바뀝니다.
